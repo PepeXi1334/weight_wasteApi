@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.qrkj.dao.PriceMapper">
+	<resultMap id="BaseResultMap"
+		type="com.qrkj.model.pojo.Price">
+		<id column="ID" property="id" jdbcType="INTEGER" />
+		<result column="LargeGroup" property="largegroup"
+			jdbcType="VARCHAR" />
+		<result column="MediumGroup" property="mediumgroup"
+			jdbcType="VARCHAR" />
+		<result column="SmallGroup" property="smallgroup"
+			jdbcType="VARCHAR" />
+		<result column="CardNo" property="cardno" jdbcType="VARCHAR" />
+		<result column="Price" property="price" jdbcType="DECIMAL" />
+		<result column="StartTime" property="starttime"
+			jdbcType="VARCHAR" />
+		<result column="EndTime" property="endtime" jdbcType="VARCHAR" />
+		<result column="BQMS" property="bqms" jdbcType="VARCHAR" />
+		<result column="AddTime" property="addtime" jdbcType="VARCHAR" />
+		<result column="AddUserName" property="addusername"
+			jdbcType="VARCHAR" />
+		<result column="UpTime" property="uptime" jdbcType="VARCHAR" />
+		<result column="UpUserName" property="upusername"
+			jdbcType="VARCHAR" />
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, LargeGroup, MediumGroup, SmallGroup, CardNo, Price,
+		StartTime,
+		EndTime, BQMS,
+		AddTime, AddUserName, UpTime, UpUserName
+	</sql>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.lang.Integer">
+		select
+		<include refid="Base_Column_List" />
+		from Price
+		where ID = #{id,jdbcType=INTEGER}
+	</select>
+	<delete id="deleteByPrimaryKey"
+		parameterType="java.lang.Integer">
+		delete from Price
+		where ID = #{id,jdbcType=INTEGER}
+	</delete>
+	<insert id="insert" parameterType="com.qrkj.model.pojo.Price">
+		insert into Price (ID,
+		LargeGroup, MediumGroup,
+		SmallGroup, CardNo, Price,
+		StartTime, EndTime,
+		BQMS,
+		AddTime, AddUserName, UpTime,
+		UpUserName)
+		values
+		(#{id,jdbcType=INTEGER}, #{largegroup,jdbcType=VARCHAR},
+		#{mediumgroup,jdbcType=VARCHAR},
+		#{smallgroup,jdbcType=VARCHAR},
+		#{cardno,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL},
+		#{starttime,jdbcType=VARCHAR}, #{endtime,jdbcType=VARCHAR},
+		#{bqms,jdbcType=VARCHAR},
+		#{addtime,jdbcType=VARCHAR},
+		#{addusername,jdbcType=VARCHAR}, #{uptime,jdbcType=VARCHAR},
+		#{upusername,jdbcType=VARCHAR})
+	</insert>
+	<insert id="insertSelective"
+		parameterType="com.qrkj.model.pojo.Price">
+		insert into Price
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="largegroup != null">
+				LargeGroup,
+			</if>
+			<if test="mediumgroup != null">
+				MediumGroup,
+			</if>
+			<if test="smallgroup != null">
+				SmallGroup,
+			</if>
+			<if test="cardno != null">
+				CardNo,
+			</if>
+			<if test="price != null">
+				Price,
+			</if>
+			<if test="starttime != null">
+				StartTime,
+			</if>
+			<if test="endtime != null">
+				EndTime,
+			</if>
+			<if test="bqms != null">
+				BQMS,
+			</if>
+			<if test="addtime != null">
+				AddTime,
+			</if>
+			<if test="addusername != null">
+				AddUserName,
+			</if>
+			<if test="uptime != null">
+				UpTime,
+			</if>
+			<if test="upusername != null">
+				UpUserName,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=INTEGER},
+			</if>
+			<if test="largegroup != null">
+				#{largegroup,jdbcType=VARCHAR},
+			</if>
+			<if test="mediumgroup != null">
+				#{mediumgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="smallgroup != null">
+				#{smallgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="cardno != null">
+				#{cardno,jdbcType=VARCHAR},
+			</if>
+			<if test="price != null">
+				#{price,jdbcType=DECIMAL},
+			</if>
+			<if test="starttime != null">
+				#{starttime,jdbcType=VARCHAR},
+			</if>
+			<if test="endtime != null">
+				#{endtime,jdbcType=VARCHAR},
+			</if>
+			<if test="bqms != null">
+				#{bqms,jdbcType=VARCHAR},
+			</if>
+			<if test="addtime != null">
+				#{addtime,jdbcType=VARCHAR},
+			</if>
+			<if test="addusername != null">
+				#{addusername,jdbcType=VARCHAR},
+			</if>
+			<if test="uptime != null">
+				#{uptime,jdbcType=VARCHAR},
+			</if>
+			<if test="upusername != null">
+				#{upusername,jdbcType=VARCHAR},
+			</if>
+		</trim>
+	</insert>
+	<update id="updateByPrimaryKeySelective"
+		parameterType="com.qrkj.model.pojo.Price">
+		update Price
+		<set>
+			<if test="largegroup != null">
+				LargeGroup = #{largegroup,jdbcType=VARCHAR},
+			</if>
+			<if test="mediumgroup != null">
+				MediumGroup = #{mediumgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="smallgroup != null">
+				SmallGroup = #{smallgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="cardno != null">
+				CardNo = #{cardno,jdbcType=VARCHAR},
+			</if>
+			<if test="price != null">
+				Price = #{price,jdbcType=DECIMAL},
+			</if>
+			<if test="starttime != null">
+				StartTime = #{starttime,jdbcType=VARCHAR},
+			</if>
+			<if test="endtime != null">
+				EndTime = #{endtime,jdbcType=VARCHAR},
+			</if>
+			<if test="bqms != null">
+				BQMS = #{bqms,jdbcType=VARCHAR},
+			</if>
+			<if test="addtime != null">
+				AddTime = #{addtime,jdbcType=VARCHAR},
+			</if>
+			<if test="addusername != null">
+				AddUserName = #{addusername,jdbcType=VARCHAR},
+			</if>
+			<if test="uptime != null">
+				UpTime = #{uptime,jdbcType=VARCHAR},
+			</if>
+			<if test="upusername != null">
+				UpUserName = #{upusername,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=INTEGER}
+	</update>
+	<update id="updateByPrimaryKey"
+		parameterType="com.qrkj.model.pojo.Price">
+		update Price
+		set LargeGroup =
+		#{largegroup,jdbcType=VARCHAR},
+		MediumGroup =
+		#{mediumgroup,jdbcType=VARCHAR},
+		SmallGroup =
+		#{smallgroup,jdbcType=VARCHAR},
+		CardNo = #{cardno,jdbcType=VARCHAR},
+		Price = #{price,jdbcType=DECIMAL},
+		StartTime =
+		#{starttime,jdbcType=VARCHAR},
+		EndTime = #{endtime,jdbcType=VARCHAR},
+		BQMS = #{bqms,jdbcType=VARCHAR},
+		AddTime = #{addtime,jdbcType=VARCHAR},
+		AddUserName = #{addusername,jdbcType=VARCHAR},
+		UpTime =
+		#{uptime,jdbcType=VARCHAR},
+		UpUserName = #{upusername,jdbcType=VARCHAR}
+		where ID = #{id,jdbcType=INTEGER}
+	</update>
+
+	<select id="getCardNo" parameterType="String"
+		resultMap="BaseResultMap">
+		select * from Price where CardNo=#{cardno}
+	</select>
+
+	<select id="getpriceInfo" parameterType="Map"
+	resultMap="BaseResultMap">
+	select * from Price where SmallGroup=#{smallgroup}
+	</select>
+
+</mapper>

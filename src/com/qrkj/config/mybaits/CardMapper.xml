@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.qrkj.dao.CardMapper">
+	<resultMap id="BaseResultMap" type="com.qrkj.model.pojo.Card">
+		<id column="ID" property="id" jdbcType="INTEGER" />
+		<result column="CardNo" property="cardno" jdbcType="VARCHAR" />
+		<result column="LargeGroup" property="largegroup"
+			jdbcType="VARCHAR" />
+		<result column="MediumGroup" property="mediumgroup"
+			jdbcType="VARCHAR" />
+		<result column="SmallGroup" property="smallgroup"
+			jdbcType="VARCHAR" />
+		<result column="AddTime" property="addtime" jdbcType="VARCHAR" />
+		<result column="AddUserName" property="addusername"
+			jdbcType="VARCHAR" />
+		<result column="UpTime" property="uptime" jdbcType="VARCHAR" />
+		<result column="UpUserName" property="upusername"
+			jdbcType="VARCHAR" />
+		<result column="Recepient" property="recepient"
+			jdbcType="VARCHAR" />
+		<result column="Supplier" property="supplier"
+			jdbcType="VARCHAR" />
+		<result column="LargeName" property="largename"
+			jdbcType="VARCHAR" />
+		<result column="MediumName" property="mediumname"
+			jdbcType="VARCHAR" />
+		<result column="SmallName" property="smallname"
+			jdbcType="VARCHAR" />
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, CardNo, LargeGroup, MediumGroup, SmallGroup, AddTime,
+		AddUserName,
+		UpTime, UpUserName,
+		Recepient, Supplier
+	</sql>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.lang.Integer">
+		select
+		<include refid="Base_Column_List" />
+		from Card
+		where ID = #{id,jdbcType=INTEGER}
+	</select>
+	<delete id="deleteByPrimaryKey"
+		parameterType="java.lang.Integer">
+		delete from Card
+		where ID = #{id,jdbcType=INTEGER}
+	</delete>
+	<insert id="insert" parameterType="com.qrkj.model.pojo.Card">
+		insert into Card (ID, CardNo,
+		LargeGroup,
+		MediumGroup, SmallGroup, AddTime,
+		AddUserName, UpTime,
+		UpUserName,
+		Recepient, Supplier)
+		values (#{id,jdbcType=INTEGER},
+		#{cardno,jdbcType=VARCHAR},
+		#{largegroup,jdbcType=VARCHAR},
+		#{mediumgroup,jdbcType=VARCHAR}, #{smallgroup,jdbcType=VARCHAR},
+		#{addtime,jdbcType=VARCHAR},
+		#{addusername,jdbcType=VARCHAR},
+		#{uptime,jdbcType=VARCHAR},
+		#{upusername,jdbcType=VARCHAR},
+		#{recepient,jdbcType=VARCHAR}, #{supplier,jdbcType=VARCHAR})
+	</insert>
+	<insert id="insertSelective"
+		parameterType="com.qrkj.model.pojo.Card">
+		insert into Card
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="cardno != null">
+				CardNo,
+			</if>
+			<if test="largegroup != null">
+				LargeGroup,
+			</if>
+			<if test="mediumgroup != null">
+				MediumGroup,
+			</if>
+			<if test="smallgroup != null">
+				SmallGroup,
+			</if>
+			<if test="addtime != null">
+				AddTime,
+			</if>
+			<if test="addusername != null">
+				AddUserName,
+			</if>
+			<if test="uptime != null">
+				UpTime,
+			</if>
+			<if test="upusername != null">
+				UpUserName,
+			</if>
+			<if test="recepient != null">
+				Recepient,
+			</if>
+			<if test="supplier != null">
+				Supplier,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=INTEGER},
+			</if>
+			<if test="cardno != null">
+				#{cardno,jdbcType=VARCHAR},
+			</if>
+			<if test="largegroup != null">
+				#{largegroup,jdbcType=VARCHAR},
+			</if>
+			<if test="mediumgroup != null">
+				#{mediumgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="smallgroup != null">
+				#{smallgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="addtime != null">
+				#{addtime,jdbcType=VARCHAR},
+			</if>
+			<if test="addusername != null">
+				#{addusername,jdbcType=VARCHAR},
+			</if>
+			<if test="uptime != null">
+				#{uptime,jdbcType=VARCHAR},
+			</if>
+			<if test="upusername != null">
+				#{upusername,jdbcType=VARCHAR},
+			</if>
+			<if test="recepient != null">
+				#{recepient,jdbcType=VARCHAR},
+			</if>
+			<if test="supplier != null">
+				#{supplier,jdbcType=VARCHAR},
+			</if>
+		</trim>
+	</insert>
+	<update id="updateByPrimaryKeySelective"
+		parameterType="com.qrkj.model.pojo.Card">
+		update Card
+		<set>
+			<if test="cardno != null">
+				CardNo = #{cardno,jdbcType=VARCHAR},
+			</if>
+			<if test="largegroup != null">
+				LargeGroup = #{largegroup,jdbcType=VARCHAR},
+			</if>
+			<if test="mediumgroup != null">
+				MediumGroup = #{mediumgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="smallgroup != null">
+				SmallGroup = #{smallgroup,jdbcType=VARCHAR},
+			</if>
+			<if test="addtime != null">
+				AddTime = #{addtime,jdbcType=VARCHAR},
+			</if>
+			<if test="addusername != null">
+				AddUserName = #{addusername,jdbcType=VARCHAR},
+			</if>
+			<if test="uptime != null">
+				UpTime = #{uptime,jdbcType=VARCHAR},
+			</if>
+			<if test="upusername != null">
+				UpUserName = #{upusername,jdbcType=VARCHAR},
+			</if>
+			<if test="recepient != null">
+				Recepient = #{recepient,jdbcType=VARCHAR},
+			</if>
+			<if test="supplier != null">
+				Supplier = #{supplier,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=INTEGER}
+	</update>
+	<update id="updateByPrimaryKey"
+		parameterType="com.qrkj.model.pojo.Card">
+		update Card
+		set CardNo = #{cardno,jdbcType=VARCHAR},
+		LargeGroup = #{largegroup,jdbcType=VARCHAR},
+		MediumGroup =
+		#{mediumgroup,jdbcType=VARCHAR},
+		SmallGroup =
+		#{smallgroup,jdbcType=VARCHAR},
+		AddTime = #{addtime,jdbcType=VARCHAR},
+		AddUserName = #{addusername,jdbcType=VARCHAR},
+		UpTime =
+		#{uptime,jdbcType=VARCHAR},
+		UpUserName =
+		#{upusername,jdbcType=VARCHAR},
+		Recepient =
+		#{recepient,jdbcType=VARCHAR},
+		Supplier = #{supplier,jdbcType=VARCHAR}
+		where ID = #{id,jdbcType=INTEGER}
+	</update>
+
+	<select id="getCardNo" parameterType="String"
+		resultMap="BaseResultMap">
+		select c.*,l.GroupName as LargeName,m.GroupName as
+		MediumName,s.GroupName as
+		SmallName from Card c LEFT JOIN GroupName l
+		on c.LargeGroup=l.ID LEFT
+		JOIN GroupName m on c.MediumGroup=m.ID
+		LEFT
+		JOIN GroupName s on
+		c.SmallGroup=s.ID
+		where
+		CardNo=#{cardno}
+	</select>
+</mapper>

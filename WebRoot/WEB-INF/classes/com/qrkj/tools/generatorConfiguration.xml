@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE generatorConfiguration  
+  PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"  
+  "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+	<context id="DB2Tables" targetRuntime="MyBatis3">
+		<!-- <plugin type="org.mybatis.generator.plugins.SerializablePlugin" /> 
+			<plugin type="org.mybatis.generator.plugins.EqualsHashCodePlugin" /> 自定义的分页插件 
+			<plugin type="org.mybatis.generator.plugins.SelectListPlugin" /> -->
+		<!-- 是否需要自动生成注释 -->
+		<commentGenerator>
+			<property name="suppressAllComments" value="true" />
+		</commentGenerator>
+
+
+		<!-- <jdbcConnection driverClass="com.microsoft.sqlserver.jdbc.SQLServerDriver" -->
+		<!-- connectionURL="jdbc:sqlserver://112.74.59.179;databaseName=frp_weight" -->
+		<!-- userId="frp_weight" password="wew3q899." /> -->
+
+		<jdbcConnection
+			driverClass="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+			connectionURL="jdbc:sqlserver://127.0.0.1;databaseName=weight_net"
+			userId="sa" password="123456" />
+
+		<javaTypeResolver>
+			<property name="forceBigDecimals" value="true" />
+		</javaTypeResolver>
+		<javaModelGenerator
+			targetPackage="com.qrkj.model.pojo" targetProject="src">
+			<!-- enableSubPackages:是否让schema作为包的后缀 -->
+			<property name="enableSubPackages" value="false" />
+			<!-- 从数据库返回的值被清理前后的空格 -->
+			<property name="trimStrings" value="true" />
+		</javaModelGenerator>
+		<sqlMapGenerator
+			targetPackage="com.qrkj.config.mybaits" targetProject="src">
+			<property name="enableSubPackages" value="false" />
+		</sqlMapGenerator>
+		<javaClientGenerator type="XMLMAPPER"
+			targetPackage="com.qrkj.dao" targetProject="src">
+			<property name="enableSubPackages" value="false" />
+		</javaClientGenerator>
+
+		<table tableName="Price"
+			domainObjectName="Price" enableCountByExample="false"
+			enableUpdateByExample="false" enableDeleteByExample="false"
+			enableSelectByExample="false" selectByExampleQueryId="false">
+		</table>
+
+
+	</context>
+</generatorConfiguration> 
